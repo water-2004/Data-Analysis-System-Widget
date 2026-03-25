@@ -68,11 +68,13 @@ frontend/  Vue 前端页面
 
 ### 1. 启动后端
 
-当前仓库已包含本地依赖目录 `backend/.vendor`，可直接启动：
+仓库默认不提交 `backend/.vendor` 依赖目录，因此首次运行需要先安装后端依赖。
 
 ```bash
-python backend/manage.py migrate
-python backend/manage.py runserver
+cd backend
+python -m pip install --target .vendor -r requirements.txt
+python manage.py migrate
+python manage.py runserver
 ```
 
 后端默认地址：
@@ -81,11 +83,13 @@ python backend/manage.py runserver
 http://127.0.0.1:8000
 ```
 
-如果后续你想重新安装后端依赖：
+如果你更习惯使用虚拟环境，也可以这样启动：
 
 ```bash
 cd backend
-python -m pip install --target .vendor -r requirements.txt
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 python manage.py runserver
 ```
 
