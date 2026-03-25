@@ -24,6 +24,26 @@
 | 数据交互 | REST API、JSON |
 | 代码规范 | `.editorconfig`、Google 风格 Python Docstring |
 
+## 环境清单
+
+当前项目已验证通过的开发环境如下：
+
+| 分类 | 版本 |
+| --- | --- |
+| Python | 3.13.0 |
+| Node.js | 22.14.0 |
+| npm | 10.9.2 |
+| Django | 5.2.12 |
+| asgiref | 3.11.1 |
+| sqlparse | 0.5.5 |
+| tzdata | 2025.3 |
+| Vue | 3.5.30 |
+| Vite | 6.4.1 |
+| `@vitejs/plugin-vue` | 5.2.4 |
+| ECharts | 5.6.0 |
+
+详细环境说明见 [docs/environment.md](docs/environment.md)。
+
 ## 系统结构图
 
 ```mermaid
@@ -60,7 +80,7 @@ flowchart LR
 
 ```text
 backend/   Django API
-docs/      接口文档
+docs/      接口文档与环境清单
 frontend/  Vue 前端页面
 ```
 
@@ -83,6 +103,12 @@ python manage.py runserver
 http://127.0.0.1:8000
 ```
 
+说明：
+
+- `backend/requirements.txt` 目前只有一行，是因为后端直接依赖只有 `Django`
+- `asgiref`、`sqlparse`、`tzdata` 属于 Django 的传递依赖，安装 Django 时会自动带上
+- 如果你想看完整已验证版本，请看 [docs/environment.md](docs/environment.md)
+
 如果你更习惯使用虚拟环境，也可以这样启动：
 
 ```bash
@@ -90,6 +116,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
 
