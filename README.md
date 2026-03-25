@@ -84,32 +84,28 @@ docs/      接口文档与环境清单
 frontend/  Vue 前端页面
 ```
 
-## 快速开始
+## 运行项目共 5 步
 
-### 1. 启动后端
+### 第 1 步：准备环境
 
-仓库默认不提交 `backend/.vendor` 依赖目录，因此首次运行需要先安装后端依赖。
+先确保本机已安装：
+
+- `Python 3.13`
+- `Node.js 22`
+- `npm 10`
+
+如果你想看完整已验证环境，请看 [docs/environment.md](docs/environment.md)。
+
+### 第 2 步：克隆项目
 
 ```bash
-cd backend
-python -m pip install --target .vendor -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+git clone git@github.com:water-2004/Data-Analysis-System-Widget.git
+cd Data-Analysis-System-Widget
 ```
 
-后端默认地址：
+### 第 3 步：安装并启动后端
 
-```text
-http://127.0.0.1:8000
-```
-
-说明：
-
-- `backend/requirements.txt` 目前只有一行，是因为后端直接依赖只有 `Django`
-- `asgiref`、`sqlparse`、`tzdata` 属于 Django 的传递依赖，安装 Django 时会自动带上
-- 如果你想看完整已验证版本，请看 [docs/environment.md](docs/environment.md)
-
-如果你更习惯使用虚拟环境，也可以这样启动：
+推荐使用虚拟环境：
 
 ```bash
 cd backend
@@ -120,7 +116,20 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-### 2. 启动前端
+后端启动后地址为：
+
+```text
+http://127.0.0.1:8000
+```
+
+补充说明：
+
+- `backend/requirements.txt` 只有一项直接依赖：`Django==5.2.12`
+- `asgiref`、`sqlparse`、`tzdata` 属于 Django 的传递依赖，安装 Django 时会自动安装
+
+### 第 4 步：安装并启动前端
+
+新开一个终端，执行：
 
 ```bash
 cd frontend
@@ -128,13 +137,25 @@ npm install
 npm run dev
 ```
 
-前端默认地址：
+前端启动后地址为：
 
 ```text
 http://127.0.0.1:5173
 ```
 
-### 3. 登录系统
+如需修改前端接口地址，可设置环境变量：
+
+```bash
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+### 第 5 步：打开浏览器并登录
+
+浏览器访问：
+
+```text
+http://127.0.0.1:5173
+```
 
 演示账号如下：
 
@@ -143,18 +164,7 @@ http://127.0.0.1:5173
 密码：Admin@123456
 ```
 
-## 运行说明
-
-- 启动后端后，可访问 `http://127.0.0.1:8000/api/filters/` 验证接口是否正常
-- 启动前端后，访问 `http://127.0.0.1:5173`
-- 登录成功后，可通过左侧侧边栏切换各分析模块页面
-- 在 `可视化大屏` 页面中，可按区域、城市、门店类型、月份进行查询
-
-如需修改前端接口地址，可设置环境变量：
-
-```bash
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
+登录后可通过左侧侧边栏切换各分析模块页面；在 `可视化大屏` 页面中，可按区域、城市、门店类型、月份进行查询。
 
 ## 接口说明
 
